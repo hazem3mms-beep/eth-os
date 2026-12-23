@@ -11,13 +11,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v3
+
       - name: Build with Gradle
         working-directory: "ethereal - os"
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: "ethereal - os/app/build/outputs/apk/debug/*.apk"
+          path: "ethereal - os/qazaqdlc/build/outputs/apk/debug/*.apk"
